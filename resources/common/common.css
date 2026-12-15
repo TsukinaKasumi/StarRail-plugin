@@ -109,4 +109,71 @@ body {
 
 .const-rank-6 {
   background: #ff5222;
+}
+
+.detail-avatar .life-wrap {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+}
+
+.detail-avatar .life-wrap .life {
+  position: static !important;
+}
+
+.detail-avatar .life-wrap .ex-cons-badge {
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+  padding: 1px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 3px 0 0 3px;
+}
+
+.avatar .life-wrap {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  z-index: 101;
+  display: flex;
+  align-items: center;
+}
+
+.avatar .life-wrap .life {
+  position: static !important;
+}
+
+.avatar .life-wrap .ex-cons-badge {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+  padding: 1px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 3px 0 0 3px;
+}
+
+.avatar .const-wrap {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  z-index: 101;
+  display: flex;
+  align-items: center;
+}
+
+.avatar .const-wrap .avatar-const {
+  position: static !important;
+}
+
+.avatar .const-wrap .ex-cons-badge {
+  font-size: 0.8em;
+  width: 2em;
+  height: 2em;
+  object-fit: contain;
+  padding: 2px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 0 0 0 5px;
 }/*# sourceMappingURL=common.css.map */

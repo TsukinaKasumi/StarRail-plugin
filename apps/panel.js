@@ -23,6 +23,7 @@ import {avatar_ability} from '../utils/damage/effect/avatar.js'
 import {weapon_ability} from '../utils/damage/effect/weapon.js'
 import {relice_ability} from '../utils/damage/effect/relice.js'
 import {detectAndRemapAvatar} from '../utils/panel/enhanced.js'
+import {resolveExCons, loadPanelExConsMap} from '../utils/exCons.js'
 import {statNodeIcon, anchorBySlot, extraSlotIcon, extraSlotMaxLevel} from '../utils/panel/affixData.js'
 import {convertMysAvatarList} from '../utils/panel/mysConverter.js'
 import {damageTypeToMiaoElem, scoreRelics} from '../utils/panel/relicScore.js'
@@ -177,6 +178,7 @@ export class Panel extends plugin {
       data.behaviorList = this.handleBehaviorList(data.behaviorList, data.avatarId, data.rank)
       // 面板图
       data.charImage = this.getCharImage(data.name, data.avatarId)
+      data.exCons = data.exCons || resolveExCons(data, data.avatarId) || loadPanelExConsMap(uid).get(Number(data.avatarId)) || 0
 
       // 伤害
       try {
@@ -807,7 +809,11 @@ export class Panel extends plugin {
         // 强化形态检测与重映射：白名单角色若 point_id 带 '1'+avatarId 前缀
         // （如刃 1205 的 11205003），重映射 avatarId -> 2xxx 并重写 point_id 前缀，
         // 否则强化角色的技能等级/行迹解析全部失效（仅处理新入库数据，不追溯旧缓存）
-        characters = characters.map(item => detectAndRemapAvatar(item))
+        characters = characters.map(item => {
+          const remapped = detectAndRemapAvatar(item)
+          remapped.exCons = resolveExCons(remapped, remapped.avatarId)
+          return remapped
+        })
         const chars = await updateData(previousData, characters)
         saveData(uid, chars)
         return chars
@@ -858,6 +864,10 @@ export class Panel extends plugin {
     }
     const api = await panelApi()
     const data = await this.getPanelData(uid, false)
+    const exMap = loadPanelExConsMap(uid)
+    data.forEach(char => {
+      char.exCons = char.exCons || resolveExCons(char, char.avatarId) || exMap.get(Number(char.avatarId)) || 0
+    })
     const lastUpdateTime = data.find(
       i => i.is_new && i.lastUpdateTime
     )?.lastUpdateTime
@@ -1063,6 +1073,11 @@ export function getJoyValue (data) {
 }
 
 async function renderCard (e, data) {
+  if (Array.isArray(data?.data)) {
+    data.data.forEach(char => {
+      char.exCons = char.exCons || resolveExCons(char, char.avatarId)
+    })
+  }
   let renderData = {
     time: moment().format('YYYY-MM-DD HH:mm:ss dddd'),
     userName: e.sender.card || e.sender.nickname,

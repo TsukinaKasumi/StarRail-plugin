@@ -195,6 +195,12 @@
   content: "●";
   margin-right: 3px;
 }
+.data .item-list .item .text .ex-cons-icon {
+  width: 16px;
+  height: 16px;
+  margin-left: 3px;
+  object-fit: contain;
+}
 .data .item-list .item .text .rank {
   color: #ffffff;
   margin-left: 3px;

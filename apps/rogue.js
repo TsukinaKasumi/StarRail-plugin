@@ -8,6 +8,7 @@ import { parseArchiveArgs } from '../utils/archiveArgs.js'
 import runtimeRender from '../common/runtimeRender.js'
 import GsCfg from '../../genshin/model/gsCfg.js'
 import MysInfo from '../../genshin/model/mys/mysInfo.js'
+import { enrichTreeExCons } from '../utils/exCons.js'
 
 export class Rogue extends plugin {
   constructor (e) {
@@ -86,6 +87,7 @@ export class Rogue extends plugin {
       // 懒得改了
       data.last_record = data.current_record
     }
+    enrichTreeExCons(data, uid)
     await runtimeRender(e, '/rogue/rogue.html', data, {
       scale: 1.4
     })
@@ -111,6 +113,7 @@ export class Rogue extends plugin {
       return false
     }
     let data = Object.assign(res.data, { uid })
+    enrichTreeExCons(data, uid)
     await runtimeRender(e, '/rogue/rogue_locust.html', data, {
       scale: 1.4
     })
@@ -166,6 +169,7 @@ export class Rogue extends plugin {
       data.normal_detail.records[0].format_finish_time = this.formatTime(data.normal_detail.records[0].finish_time)
     }
 
+    enrichTreeExCons(data, uid)
     await runtimeRender(e, '/rogue/rogueTourn.html', data, {
       scale: 1.4
     })
@@ -220,6 +224,7 @@ export class Rogue extends plugin {
     })
     renderData.buffs_count = buffs_count
 
+    enrichTreeExCons(renderData, uid)
     await runtimeRender(e, '/rogue/rogueTournNormal.html', renderData, {
       scale: 1.4
     })
@@ -278,6 +283,7 @@ export class Rogue extends plugin {
     })
     renderData.buffs_count = buffs_count
 
+    enrichTreeExCons(renderData, uid)
     await runtimeRender(e, '/rogue/rogueTournWeek.html', renderData, {
       scale: 1.4
     })

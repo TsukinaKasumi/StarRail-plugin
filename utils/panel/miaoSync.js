@@ -32,6 +32,7 @@
 import fs from 'fs'
 import { _path } from '../path.js'
 import { buildRelicSets } from './mysConverter.js'
+import { resolveExCons } from '../exCons.js'
 import {
   miaoAttrToAffix, elemToDamageType, anchorBySlot, mainSlotType,
   mainSlotIcon, mainSlotMaxLevel, extraSlotType, extraSlotIcon,
@@ -275,6 +276,7 @@ function convertMiaoAvatar (av) {
     name: av.name || (meta && meta.name) || String(avatarId),
     level,
     rank: Number(av.cons) || 0,
+    exCons: resolveExCons(av, avatarId),
     damage_type: elemToDamageType[elem] || 'Physical',
     properties,
     relics,

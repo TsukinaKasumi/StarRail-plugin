@@ -65,7 +65,7 @@
                   {{ each boss_record.avatars avatar }}
                   <div class="detail-avatar rank{{ avatar.rarity }}">
                     <div class="detail-avatar-border">
-                      <span class="life life{{ avatar.rank }}">{{ avatar.rank }}魂</span>
+                      <div class="life-wrap">{{ if avatar.exCons }}<img class="ex-cons-badge" src="{{ pluResPath }}panel/resources/ex-cons.png" alt="">{{ /if }}<span class="life life{{ avatar.rank }}">{{ avatar.rank }}魂</span></div>
                       <img class="element" src="{{ pluResPath }}common/element/{{ avatar.element.toLowerCase() }}.png" alt="">
                       <img class="char" src="{{ avatar.icon }}" alt="">
                       <div class="level">等级 {{ avatar.level }}</div>
@@ -123,7 +123,7 @@
                     {{ each boss_record.avatars avatar }}
                     <div class="detail-avatar rank{{ avatar.rarity }}">
                       <div class="detail-avatar-border">
-                        <span class="life life{{ avatar.rank }}">{{ avatar.rank }}魂</span>
+                        <div class="life-wrap">{{ if avatar.exCons }}<img class="ex-cons-badge" src="{{ pluResPath }}panel/resources/ex-cons.png" alt="">{{ /if }}<span class="life life{{ avatar.rank }}">{{ avatar.rank }}魂</span></div>
                         <img class="element" src="{{ pluResPath }}common/element/{{ avatar.element.toLowerCase() }}.png" alt="">
                         <img class="char" src="{{ avatar.icon }}" alt="">
                         <div class="level">等级 {{ avatar.level }}</div>
@@ -191,7 +191,7 @@
                       {{ each mob_record.avatars avatar }}
                       <div class="detail-avatar rank{{ avatar.rarity }}">
                         <div class="detail-avatar-border">
-                          <span class="life life{{ avatar.rank }}">{{ avatar.rank }}魂</span>
+                          <div class="life-wrap">{{ if avatar.exCons }}<img class="ex-cons-badge" src="{{ pluResPath }}panel/resources/ex-cons.png" alt="">{{ /if }}<span class="life life{{ avatar.rank }}">{{ avatar.rank }}魂</span></div>
                           <img class="element" src="{{ pluResPath }}common/element/{{ avatar.element.toLowerCase() }}.png" alt="">
                           <img class="char" src="{{ avatar.icon }}" alt="">
                           <div class="level">等级 {{ avatar.level }}</div>

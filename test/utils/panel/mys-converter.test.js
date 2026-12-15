@@ -44,7 +44,7 @@ test('avatar_list 整体转换：4 名合成角色，强化形态刃重映射为
   // 缓存条目顶层契约键（顺序即转换器产出顺序）
   assert.deepEqual(
     Object.keys(entries[0]),
-    ['avatarId', 'name', 'level', 'rank', 'damage_type', 'properties', 'relics', 'equipment', 'behaviorList', 'relic_sets']
+    ['avatarId', 'name', 'level', 'rank', 'exCons', 'damage_type', 'properties', 'relics', 'equipment', 'behaviorList', 'relic_sets']
   )
 })
 

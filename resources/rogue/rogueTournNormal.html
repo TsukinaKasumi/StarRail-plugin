@@ -59,7 +59,7 @@
                 {{each record.final_lineup avatar}}
                 <div class="avatar-box">
                     <div class="avatar rarity{{avatar.rarity}}">
-                        <span class="life life{{ avatar.rank }}">{{ avatar.rank }}魂</span>
+                        <div class="life-wrap">{{if avatar.exCons}}<img class="ex-cons-badge" src="{{pluResPath}}panel/resources/ex-cons.png" alt="">{{/if}}<span class="life life{{ avatar.rank }}">{{ avatar.rank }}魂</span></div>
                         <div>
                             <img class="avatar-img" src="{{avatar.icon}}" />
                         </div>
