@@ -449,6 +449,22 @@ const Weapon = (equipment, Ultra_Use, base_attr, attribute_bonus) => {
             attribute_bonus['joyPct'] =
                 joy_pct + weapon_effect['23064']['Param']['joyPct'][equipment.rank - 1];
         },
+        '22009': () => {
+            // 在世界尽头相会吧！：欢愉角色+阿哈在场时暴击伤害提高（默认 1 名欢愉角色+阿哈在场）
+            let critical_damage_base = get_let_value(attribute_bonus, 'CriticalDamageBase');
+            attribute_bonus['CriticalDamageBase'] =
+                critical_damage_base +
+                    weapon_effect['22009']['Param']['CriticalDamageBase'][equipment.rank - 1];
+        },
+        '23065': () => {
+            // 当第一声「阿哈」响起：基础速度提高 + 全队伤害无视防御力（视为已触发）
+            base_attr.speed = (base_attr.speed || 0) +
+                weapon_effect['23065']['Param']['SpeedBase'][equipment.rank - 1];
+            let ignore_defence = get_let_value(attribute_bonus, 'ignore_defence');
+            attribute_bonus['ignore_defence'] =
+                ignore_defence +
+                    weapon_effect['23065']['Param']['ignore_defence'][equipment.rank - 1];
+        },
     };
     equipment.id in weaponGetter && weaponGetter[equipment.id]();
     return attribute_bonus;

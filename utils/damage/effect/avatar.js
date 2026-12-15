@@ -1,4 +1,5 @@
 import { skilldict } from '../data/data.js';
+import { resolveExCons } from '../../exCons.js';
 function get_let_value(let_list, name) {
     if (let_list[name]) {
         return let_list[name];
@@ -282,6 +283,15 @@ const Avatar = (data, base_attr, attribute_bonus) => {
                 0.25 + get_let_value(attribute_bonus, 'CriticalDamageBase');
             attribute_bonus['CriticalChanceBase'] =
                 0.21 + get_let_value(attribute_bonus, 'CriticalChanceBase');
+            if (resolveExCons(data, '1204') > 0) {
+                attribute_bonus['AllDamageAddedRatio'] =
+                    2.4 + get_let_value(attribute_bonus, 'AllDamageAddedRatio');
+                if (skilldict['1204'].Talent_Ex) {
+                    skilldict['1204'].Talent = [...skilldict['1204'].Talent_Ex];
+                }
+            } else if (skilldict['1204'].Talent_Base) {
+                skilldict['1204'].Talent = [...skilldict['1204'].Talent_Base];
+            }
         },
         '1107': () => {
             if (data.rank >= 2) {
@@ -309,6 +319,10 @@ const Avatar = (data, base_attr, attribute_bonus) => {
             }
             attribute_bonus['CriticalDamageBase'] =
                 0.24 + get_let_value(attribute_bonus, 'CriticalDamageBase');
+            if (resolveExCons(data, '1213') > 0) {
+                attribute_bonus['AllDamageAddedRatio'] =
+                    2.4 + get_let_value(attribute_bonus, 'AllDamageAddedRatio');
+            }
         },
         '1006': () => {
             if (data.rank >= 6) {
@@ -664,6 +678,36 @@ const Avatar = (data, base_attr, attribute_bonus) => {
             skilldict['1513'].Xe2 = data.rank >= 2
                 ? [...skilldict['1513'].Xe2_Heat50]
                 : [...skilldict['1513'].Xe2_Heat30];
+        },
+        '1511': () => {
+            // 星神★阿哈
+            // 默认笑点口径与 miao calc.js defParams.punchline 一致（100）
+            attribute_bonus['punchline'] = 100 + get_let_value(attribute_bonus, 'punchline');
+            // 天赋-与祂共演，奇迹新篇：全队暴击伤害提高
+            const tCdmg = levelValue(skilldict['1511'].T_Cdmg, stdLevel(data, 3));
+            attribute_bonus['CriticalDamageBase'] =
+                tCdmg + get_let_value(attribute_bonus, 'CriticalDamageBase');
+            // 欢愉万相：暴击率提高 12%（2魂 20%），无视 30%（2魂 60%）防御力
+            const glCpct = data.rank >= 2 ? 0.2 : 0.12;
+            const glIgnore = data.rank >= 2 ? 0.6 : 0.3;
+            attribute_bonus['CriticalChanceBase'] =
+                glCpct + get_let_value(attribute_bonus, 'CriticalChanceBase');
+            attribute_bonus['ignore_defence'] =
+                glIgnore + get_let_value(attribute_bonus, 'ignore_defence');
+            if (data.rank >= 1) {
+                // 1魂：全队欢愉伤害增笑+15%
+                attribute_bonus['merrymakes'] = 15 + get_let_value(attribute_bonus, 'merrymakes');
+            }
+            // 行迹-盒中蕴藏的世界：速度≥125/150 时欢愉度提高 120%/150%
+            const speed = panelSpeed(base_attr, attribute_bonus);
+            const traceJoy = speed >= 150 ? 150 : speed >= 125 ? 120 : 0;
+            if (traceJoy > 0) {
+                attribute_bonus['joy'] = traceJoy + get_let_value(attribute_bonus, 'joy');
+            }
+            // 4魂：欢愉技真实伤害比例×1.25
+            skilldict['1511'].Xe = data.rank >= 4
+                ? [...skilldict['1511'].Xe_Cons4]
+                : [...skilldict['1511'].Xe_Cons0];
         },
         '8009': () => {
             // 穹·欢愉（与星·欢愉数据完全相同）

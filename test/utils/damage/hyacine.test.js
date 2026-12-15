@@ -268,9 +268,9 @@ test('SkillData 覆盖：1409 数组长度（普攻/忆灵技/忆灵天赋表 10
   assert.deepEqual(Object.keys(entry.skillList), ['Normal', 'Me'])
 })
 
-test('SkillData 终检：1409 收录后总数恰为 105（全角色伤害数据补齐）', () => {
+test('SkillData 终检：1409 收录后总数恰为 106（含 4.7 阿哈）', () => {
   const ids = Object.keys(skilldict)
-  assert.equal(ids.length, 105, `SkillData 条目数应为 105（实际 ${ids.length}）`)
+  assert.equal(ids.length, 106, `SkillData 条目数应为 106（实际 ${ids.length}）`)
   assert.ok(skilldict['1409'] && skilldict['1409'].skillList, '1409 应有 skillList 伤害行')
   // 块头出现次数 = 解析键数（文件级强校验，防重复块/缩进漂移）
   const raw = readFileSync(new URL('../../../utils/damage/json/SkillData.json', import.meta.url), 'utf8')
@@ -279,8 +279,8 @@ test('SkillData 终检：1409 收录后总数恰为 105（全角色伤害数据�
     const m = line.replace(/\r$/, '').match(/^([ \t]*)"(\d+)": \{$/)
     if (m && (m[1] === '    ' || m[1] === '\t')) headers.push(m[2])
   }
-  assert.equal(headers.length, 105, `块头出现次数 ${headers.length} 应 = 105`)
-  assert.equal(new Set(headers).size, 105, '块头不得重复')
+  assert.equal(headers.length, 106, `块头出现次数 ${headers.length} 应 = 106`)
+  assert.equal(new Set(headers).size, 106, '块头不得重复')
 })
 
 /* ============================================================

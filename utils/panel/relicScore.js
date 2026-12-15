@@ -259,6 +259,21 @@ export function getMarkClass (mark) {
   return undefined
 }
 
+function getMainMaxMark (attrs, mainKey) {
+  let totalMark = (attrs[mainKey]?.fixWeight || 0) * 2
+  const sAttr = getMaxAttr(attrs, subAttr, 4, mainKey)
+  sAttr.forEach((attr, aIdx) => {
+    totalMark += attrs[attr].fixWeight * (aIdx === 0 ? 6 : 1)
+  })
+  return totalMark
+}
+
+function getPosMaxMark (charCfg, pos, mainKey) {
+  const pMax = charCfg.posMaxMark[pos]
+  if (pos < 3) return pMax
+  return Math.max(pMax, getMainMaxMark(charCfg.attrs, mainKey))
+}
+
 /**
  * 单件遗器评分
  * @param {object} relic 遗器条目（本插件缓存格式）
@@ -289,19 +304,21 @@ export function scoreRelic (relic, charCfg, { elem } = {}) {
   const mainValue = (Number(relic.main_affix_value) || 0) * (mainM.percent ? 100 : 1)
   let ret = 0
   let fixPct = 1
+  let pMax = posMaxMark[pos]
   if (pos >= 3) {
     let mainKey = mainM.key
+    if (pos === 5 && elemKeys.includes(mainKey) && elem === mainKey) {
+      mainKey = 'dmg'
+    }
     if (mainKey !== 'recharge') {
       // 5 部位（球）：同属性伤害球视同 dmg 权重（异色球 attrs[键] 未收录 → 计 0）
-      if (pos === 5 && elemKeys.includes(mainKey) && elem === mainKey) {
-        mainKey = 'dmg'
-      }
       const mMax = posMaxMark['m' + pos]
       fixPct = mMax > 0
         ? Math.max(0, Math.min(1, (attrs[mainKey]?.weight || 0) / mMax))
         : 1
     }
     ret += (attrs[mainKey]?.mark || 0) * mainValue / 4
+    pMax = getPosMaxMark(charCfg, pos, mainKey)
   }
   for (const sub of subs) {
     const m = sub && tagToMiao[sub.tag]
@@ -309,7 +326,6 @@ export function scoreRelic (relic, charCfg, { elem } = {}) {
     const value = (Number(sub.value) || 0) * (m.percent ? 100 : 1)
     ret += (attrs[m.key]?.mark || 0) * value
   }
-  const pMax = posMaxMark[pos]
   const score = pMax > 0 ? ret * (1 + fixPct) / 2 / pMax * 66 : 0
   return { score, pos, weights }
 }

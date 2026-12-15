@@ -2,7 +2,7 @@
   "_meta": {
     "_comment": "遗器评分角色权重表（miao-plugin 评分口径的静态移植快照，非运行时依赖）\nweight：各词条权重（miao 键：hp/atk/def/speed/cpct/cdmg/stance/heal/recharge/effPct/effDef/dmg），\n  源自 miao-plugin resources/meta-sr/artifact/artis-mark.js 的 usefulAttr；\nbase：角色 80 级满晋阶基础属性 {hp,atk,def}（不含光锥），小攻击/小生命/小防御\n  词条的 mark 换算用，源自 miao-plugin resources/meta-sr/character/{miao}/data.json 的 baseAttr；\nmiao：移植所用 miao 侧角色键名（溯源/同步校验用）；\ndefault：权重未收录角色（Saber/Archer 等）的兜底权重 = miao SR defaultAttrWeight；\n已知简化：椒丘/缇宝/风堇 在 miao 有按命座/速度的动态权重变体（character/{name}/artis.js），\n  本表按其基础权重收录。再同步时重跑 temp/gen-artis-mark.mjs。",
     "source": "miao-plugin meta-sr artifact/artis-mark.js + character/*/data.json",
-    "syncedAt": "2026-10-11"
+    "syncedAt": "2026-12-15"
   },
   "default": {
     "hp": 0,
@@ -1967,6 +1967,29 @@
         "hp": 1125.43,
         "atk": 756.76,
         "def": 485.1
+      }
+    },
+    "1511": {
+      "name": "星神★阿哈",
+      "miao": "星神★阿哈",
+      "weight": {
+        "hp": 10,
+        "atk": 0,
+        "def": 10,
+        "speed": 100,
+        "cpct": 100,
+        "cdmg": 100,
+        "stance": 0,
+        "heal": 0,
+        "recharge": 0,
+        "effPct": 0,
+        "effDef": 0,
+        "dmg": 0
+      },
+      "base": {
+        "hp": 1047.816,
+        "atk": 679.14,
+        "def": 509.355
       }
     },
     "1512": {

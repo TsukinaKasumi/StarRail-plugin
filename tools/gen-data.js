@@ -77,7 +77,8 @@ const POOL_NAME_OVERRIDES = {
  * （已知：4.3下半 weapon4 写作「点个关注吧」，光锥表实为「点个关注吧！」21017）
  */
 const POOL_ITEM_NAME_FIXES = {
-  点个关注吧: '点个关注吧！'
+  点个关注吧: '点个关注吧！',
+  欢迎来的银河城: '欢迎来到银河城'
 }
 
 /** 模拟抽卡 appdata 的 dev 白板角色（保留在 char2charid / chardamagetype，StarRailRes 无此图片） */
@@ -427,7 +428,7 @@ export const poolData = [
     if (data.length !== entries.length) throw new Error('poolData 自检失败：条目数不符')
     const regular = data.filter((e) => !e.gachaType)
     const last = regular[regular.length - 1]
-    if (last.version !== '4.6') throw new Error(`poolData 自检失败：末条常规池应为 4.6，实际 ${last.version}`)
+    if (last.version !== '4.7') throw new Error(`poolData 自检失败：末条常规池应为 4.7，实际 ${last.version}`)
     const collabCount = data.length - regular.length
     if (collabCount !== 4) throw new Error(`poolData 自检失败：联动条目应为 4，实际 ${collabCount}`)
     summary.categories.push(`poolData: ${data.length} 条（常规 ${regular.length} 条至 ${last.version}${last.half}，联动 ${collabCount} 条置尾）`)
