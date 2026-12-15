@@ -57,14 +57,14 @@ test('池 key 全集为 8 个，UP 池 five 为数组（一池多五星 UP 结�
   }
 })
 
-test('up-char 为 4.6 上半当期：真珠 + 绯英', () => {
-  assert.deepEqual(gachaPool['up-char'].five, ['真珠', '绯英'])
-  assert.deepEqual(gachaPool['up-char'].four, ['青雀', '雪衣', '米沙'])
+test('up-char 为 4.7 下半当期：星神★阿哈 + 黄泉 + 丹恒•饮月 + 景元', () => {
+  assert.deepEqual(gachaPool['up-char'].five, ['星神★阿哈', '黄泉', '丹恒•饮月', '景元'])
+  assert.deepEqual(gachaPool['up-char'].four, ['艾丝妲', '玲可', '驭空'])
 })
 
-test('up-weapon 为 4.6 上半当期：献给明日的色彩 + 邂逅于下一个花季', () => {
-  assert.deepEqual(gachaPool['up-weapon'].five, ['献给明日的色彩', '邂逅于下一个花季'])
-  assert.deepEqual(gachaPool['up-weapon'].four, ['一场术后对话', '与行星相会', '无边曼舞'])
+test('up-weapon 为 4.7 下半当期：当第一声「阿哈」响起 等', () => {
+  assert.deepEqual(gachaPool['up-weapon'].five, ['当第一声「阿哈」响起', '行于流逝的岸', '比阳光更明亮的', '拂晓之前'])
+  assert.deepEqual(gachaPool['up-weapon'].four, ['宇宙市场趋势', '天才们的休憩', '黑夜如影随行'])
 })
 
 test('collab 五星名单：Saber/Archer/远坂凛/吉尔伽美什 与四把专属光锥', () => {

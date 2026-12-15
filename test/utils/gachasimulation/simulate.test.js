@@ -120,18 +120,18 @@ test('lottery5：未中五星 → num5+1、不产出结果', async (t) => {
 
 test('lottery5：UP 命中（点数恰等概率也算中）→ 从 five 数组抽 UP', async (t) => {
   const g = mkGacha('up-char', { num5: 0, num4: 1 })
-  const restore = injectLodash({ random: [60, 50], sample: ['真珠'] })
+  const restore = injectLodash({ random: [60, 50], sample: ['星神★阿哈'] })
   t.after(restore)
   try {
     assert.equal(await g.lottery5(), true)
     const r = g.gachaThisTime[0]
-    assert.equal(r.name, '真珠')
+    assert.equal(r.name, '星神★阿哈')
     assert.equal(r.star, 5)
     assert.equal(r.isBigUP, false)
     assert.equal(r.count, 1, '本次为第 num5+1 抽')
     assert.equal(r.type, 1, '角色')
-    assert.equal(r.charImageName, `char_image/${appdata.charToCharID['真珠']}.png`)
-    assert.equal(r.charDamageType, appdata.charDamageTypeJson[appdata.charToCharID['真珠']])
+    assert.equal(r.charImageName, `char_image/${appdata.charToCharID['星神★阿哈']}.png`)
+    assert.equal(r.charDamageType, appdata.charDamageTypeJson[appdata.charToCharID['星神★阿哈']])
     assert.equal(g.gachaData['up-char'].num5, 0, '中五星后保底清零')
     assert.equal(g.gachaData['up-char'].num4, 2, '四星保底 +1')
     assert.equal(g.gachaData['up-char'].isUp5, false)
@@ -161,7 +161,7 @@ test('lottery5：歪 → 出常驻五星角色且 isUp5 置位，下次必中 UP
   }
 
   // 第二抽：isUp5=true → upProba=101，最差点数（100）也必中 UP
-  restore = injectLodash({ random: [1, 100], sample: ['绯英'] })
+  restore = injectLodash({ random: [1, 100], sample: ['黄泉'] })
   t.after(restore)
   try {
     assert.equal(await g.lottery5(), true)
@@ -233,7 +233,7 @@ test('lottery5：collab-weapon 歪出必为常驻光锥，UP 命中取联动 fiv
 
 test('lottery5：up-weapon 75% UP 与歪', async (t) => {
   const g = mkGacha('up-weapon')
-  let restore = injectLodash({ random: [1, 75], sample: ['献给明日的色彩'] })
+  let restore = injectLodash({ random: [1, 75], sample: ['当第一声「阿哈」响起'] })
   t.after(restore)
   try {
     assert.equal(await g.lottery5(), true)
@@ -381,7 +381,7 @@ test('lottery4：UP 池 50% 机制与四星小保底（isUp4 下次必 UP）', a
     restore()
   }
   // 小保底：isUp4=true → tmpUp=100，最差点数（100）也必中 UP 四星
-  restore = injectLodash({ random: [510, 100], sample: ['米沙'] })
+  restore = injectLodash({ random: [510, 100], sample: ['艾丝妲'] })
   t.after(restore)
   try {
     assert.equal(await g.lottery4(), true)
@@ -393,7 +393,7 @@ test('lottery4：UP 池 50% 机制与四星小保底（isUp4 下次必 UP）', a
     restore()
   }
   // 50% 命中边界（random=50 恰好等于）→ 直接 UP 四星
-  restore = injectLodash({ random: [510, 50], sample: ['青雀'] })
+  restore = injectLodash({ random: [510, 50], sample: ['玲可'] })
   t.after(restore)
   try {
     assert.equal(await g.lottery4(), true)
@@ -407,7 +407,7 @@ test('lottery4：UP 池 50% 机制与四星小保底（isUp4 下次必 UP）', a
 test('lottery4：up-weapon 池基础 660/万 与 UP 四星光锥', async (t) => {
   const g = mkGacha('up-weapon')
   // 660 边界命中 + UP 命中 → up-weapon.four
-  let restore = injectLodash({ random: [660, 50], sample: ['一场术后对话'] })
+  let restore = injectLodash({ random: [660, 50], sample: ['宇宙市场趋势'] })
   t.after(restore)
   try {
     assert.equal(await g.lottery4(), true)
@@ -434,7 +434,7 @@ test('lottery4：up-weapon 池基础 660/万 与 UP 四星光锥', async (t) => 
 test('lottery4：九抽保底（num4>=9 任意点数必出四星）', async (t) => {
   // num4=9：510+10000=10510 > 10000 → random=10000 也命中
   const g = mkGacha('up-char', { num4: 9 })
-  let restore = injectLodash({ random: [10000, 1], sample: ['雪衣'] })
+  let restore = injectLodash({ random: [10000, 1], sample: ['驭空'] })
   t.after(restore)
   try {
     assert.equal(await g.lottery4(), true)

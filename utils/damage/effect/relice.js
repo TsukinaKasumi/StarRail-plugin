@@ -260,6 +260,27 @@ const Relic = (relic_set, base_attr, attribute_bonus) => {
                 attribute_bonus['CriticalDamageBase'] = critical_damage_base + 0.20;
             }
         },
+        '134': () => {
+            if (!relic_set.set_name.startsWith('4'))
+                return;
+            // 贪噬禁果的异端 4 件套：普攻伤害提高 36%，施放普攻时攻击力提高 20%
+            let a_dmg = get_let_value(attribute_bonus, 'NormalDmgAdd');
+            attribute_bonus['NormalDmgAdd'] = a_dmg + 0.36;
+            let atk_pct = get_let_value(attribute_bonus, 'AttackAddedRatio');
+            attribute_bonus['AttackAddedRatio'] = atk_pct + 0.20;
+        },
+        '330': () => {
+            if (!relic_set.set_name.startsWith('2'))
+                return;
+            // 亚空异容所 2 件套：速度 >=145 时全队击破特攻提高 18%
+            let speed = get_let_value(attribute_bonus, 'SpeedDelta') +
+                get_let_value(base_attr, 'speed') *
+                    (get_let_value(attribute_bonus, 'SpeedAddedRatio') + 1);
+            if (speed >= 145) {
+                let stance = get_let_value(attribute_bonus, 'BreakDamageAddedRatioBase');
+                attribute_bonus['BreakDamageAddedRatioBase'] = stance + 0.18;
+            }
+        },
     };
     relic_set.set_id in relicGetter && relicGetter[relic_set.set_id]();
     return attribute_bonus;
