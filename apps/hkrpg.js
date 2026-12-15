@@ -10,6 +10,7 @@ import { getAuthKey } from '../utils/authkey.js'
 import _ from 'lodash'
 import { statisticOnlinePeriods, statisticsOnlineDateGeneral, rulePrefix, getCk } from '../utils/common.js'
 import runtimeRender from '../common/runtimeRender.js'
+import { enrichTreeExCons } from '../utils/exCons.js'
 
 export class Hkrpg extends plugin {
   constructor (e) {
@@ -104,6 +105,7 @@ export class Hkrpg extends plugin {
         result.phone_background_image_url =
           'https://act-webstatic.mihoyo.com/game_record/hkrpg/SpriteOutput/PhoneTheme/Theme/PhoneThemeMain/221000.png'
       }
+      enrichTreeExCons(result, uid)
       await runtimeRender(e, '/card/card.html', result, {
         scale: 1.4
       })

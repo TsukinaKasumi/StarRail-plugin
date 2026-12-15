@@ -7,6 +7,7 @@ import setting from '../utils/setting.js'
 import { getCk, rulePrefix } from '../utils/common.js'
 import runtimeRender from '../common/runtimeRender.js'
 import MysInfo from '../../genshin/model/mys/mysInfo.js'
+import { enrichTreeExCons } from '../utils/exCons.js'
 
 export class Challenge extends plugin {
   constructor (e) {
@@ -126,11 +127,14 @@ export class Challenge extends plugin {
       }
     }
 
-    if (recent && challengeType == 3) return {
-      data,
-      uid,
-      challengeType,
-      type: scheduleType
+    if (recent && challengeType == 3) {
+      enrichTreeExCons(data, uid)
+      return {
+        data,
+        uid,
+        challengeType,
+        type: scheduleType
+      }
     }
     // 最新更新的深渊
     data.currentType = this.getCurrentChallengeType()
@@ -218,6 +222,7 @@ export class Challenge extends plugin {
         }
       })
     }
+    enrichTreeExCons(data, uid)
     return {
       data,
       uid,

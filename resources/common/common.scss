@@ -99,3 +99,74 @@ $background-list: (
         background: nth($background-list, $i + 1);
     }
 }
+
+.detail-avatar {
+    .life-wrap {
+        position: absolute;
+        top: 0px;
+        right: 0px;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+
+        .life {
+            position: static !important;
+        }
+
+        .ex-cons-badge {
+            width: 21px;
+            height: 21px;
+            object-fit: contain;
+            padding: 1px;
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 3px 0 0 3px;
+        }
+    }
+}
+
+.avatar {
+    .life-wrap {
+        position: absolute;
+        top: 0px;
+        right: 0px;
+        z-index: 101;
+        display: flex;
+        align-items: center;
+
+        .life {
+            position: static !important;
+        }
+
+        .ex-cons-badge {
+            width: 19px;
+            height: 19px;
+            object-fit: contain;
+            padding: 1px;
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 3px 0 0 3px;
+        }
+    }
+
+    .const-wrap {
+        position: absolute;
+        top: 0px;
+        right: 0px;
+        z-index: 101;
+        display: flex;
+        align-items: center;
+
+        .avatar-const {
+            position: static !important;
+        }
+
+        .ex-cons-badge {
+            font-size: 0.8em;
+            width: 2em;
+            height: 2em;
+            object-fit: contain;
+            padding: 2px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 0 0 0 5px;
+        }
+    }
+}

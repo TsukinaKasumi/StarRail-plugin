@@ -21,6 +21,7 @@
 import fs from 'fs'
 import { pluginRoot } from '../path.js'
 import { detectAndRemapAvatar } from './enhanced.js'
+import { resolveExCons } from '../exCons.js'
 import {
   propertyTypeToAffix, propertyTypeToMiaoAttr, elemToDamageType,
   damageTypeToAddedKey, anchorBySlot, mainSlotType, mainSlotIcon,
@@ -83,6 +84,7 @@ function convertOne (ds) {
     name: ds.name || getCharMeta(avatarId)?.name || String(avatarId),
     level: Number(ds.level) || 1,
     rank: Number(ds.rank) || 0,
+    exCons: resolveExCons(ds, avatarId),
     damage_type: damageType,
     properties: buildProperties(ds.properties || [], damageType),
     relics,

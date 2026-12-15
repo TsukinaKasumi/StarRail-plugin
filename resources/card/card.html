@@ -82,9 +82,16 @@
             <div class="avatar-element" style="border-color: var(--borderColor-{{avatar.element}});">
               <img src="{{pluResPath}}/common/element/{{avatar.element}}.png" />
             </div>
-            {{if avatar.rank != 0}}
-            <div class="avatar-const">
-              <span>{{avatar.rank}}</span>
+            {{if avatar.rank != 0 || avatar.exCons}}
+            <div class="const-wrap">
+              {{if avatar.exCons}}
+              <img class="ex-cons-badge" src="{{pluResPath}}panel/resources/ex-cons.png" alt="">
+              {{/if}}
+              {{if avatar.rank != 0}}
+              <div class="avatar-const">
+                <span>{{avatar.rank}}</span>
+              </div>
+              {{/if}}
             </div>
             {{/if}}
           </div>
