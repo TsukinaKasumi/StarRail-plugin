@@ -298,12 +298,13 @@ html body .main .content .general .general-inner {
   padding: 3px;
 }
 html body .main .content .general .general-inner .avatar-box {
+  width: 90px;
   margin: 3px 8px;
 }
 html body .main .content .general .general-inner .avatar-box .avatar {
   margin-top: 5px;
   background: #cb9a6d;
-  width: 90px;
+  width: 100%;
   border-radius: 0 15px 0 0;
   position: relative;
   overflow: hidden;
@@ -380,6 +381,7 @@ html body .main .content .general .general-inner .avatar-box .avatar .avatar-con
   background: rgba(0, 0, 0, 0.5);
 }
 html body .main .content .general .general-inner .avatar-box .avatar-name {
+  overflow-wrap: anywhere;
   margin-top: 2px;
   font-size: 1em;
   text-align: center;
