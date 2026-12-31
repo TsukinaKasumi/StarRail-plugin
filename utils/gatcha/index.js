@@ -34,15 +34,8 @@ export default class GatchaData {
   async stat (gatchaType = 0) {
     /** 当前卡池（排除联动条目：其 to 为 2036 远期哨兵，常规条目空窗期会被其拦截） */
     const currPool = _.find(poolData, (v) => !v.gachaType && isDateOnRange(v.from, v.to))
-    /** 当前总数 */
-    const currTotal = {
-      /** 角色总数 */
-      characterTotal: [this.getItemTotalNum('characters', '4'), this.getItemTotalNum('characters', '5')],
-      /** 光锥总数 */
-      lightConesTotal: [this.getItemTotalNum('light_cones', '4'), this.getItemTotalNum('light_cones', '5')],
-      /** 总卡数 */
-      total: 0
-    }
+    // 同一角色或光锥可能在多个池重复获得，持有率按星级和物品 ID 去重
+    const held = { 4: new Set(), 5: new Set() }
 
     const obj = {
       /** 本地记录起始时间 */
@@ -89,7 +82,6 @@ export default class GatchaData {
         currPool
       }
     }
-    currTotal.total = currTotal.characterTotal[0] + currTotal.characterTotal[1] + currTotal.lightConesTotal[0] + currTotal.lightConesTotal[1]
     // 当前时间节点存在活动卡池
     if (currPool) {
       obj.localFirstTime = currPool.to
@@ -116,7 +108,8 @@ export default class GatchaData {
         }
 
         // 统计总卡数
-        setNumPlus(obj, 'holdNum', rank, currTotal.total)
+        setNumPlus(obj, 'holdNum', rank)
+        held[rank]?.add(String(item.item_id))
         // 出货计数
         newItem.until = withUntilPlus(limits, rank)
         // 计算当前卡池出货总间隔
@@ -131,7 +124,7 @@ export default class GatchaData {
 
         if (item.item_type === '光锥') {
           // 统计总光锥数
-          setNumPlus(obj, 'lightConesHoldNum', rank, currTotal.lightConesTotal)
+          setNumPlus(obj, 'lightConesHoldNum', rank)
           if (flag) {
             // 统计当期总光锥数
             setNumPlus(obj.currInfo, 'lightConesHoldNum', rank)
@@ -143,7 +136,7 @@ export default class GatchaData {
           newItem.className = `cones rank${rank}`
         } else {
           // 统计总角色数
-          setNumPlus(obj, 'characterHoldNum', rank, currTotal.characterTotal)
+          setNumPlus(obj, 'characterHoldNum', rank)
           if (flag) {
             // 统计当期总角色数
             setNumPlus(obj.currInfo, 'characterHoldNum', rank)
@@ -182,6 +175,19 @@ export default class GatchaData {
     }
     if (map.size === 0) {
       return Promise.reject('抽卡记录不存在')
+    }
+
+    for (const rank of [4, 5]) {
+      const index = rank - 4
+      const chars = this.getItemIds('characters', rank)
+      const cones = this.getItemIds('light_cones', rank)
+      const rate = (ids) => {
+        const count = ids.filter((id) => held[rank].has(id)).length
+        return ids.length ? Math.round(count * 100 / ids.length) : 0
+      }
+      obj.characterHoldNum.holdingRate[index] = rate(chars)
+      obj.lightConesHoldNum.holdingRate[index] = rate(cones)
+      obj.holdNum.holdingRate[index] = rate([...chars, ...cones])
     }
 
     obj.totalNum = getMapValueLength(map, 1) + getMapValueLength(map, 11) + getMapValueLength(map, 12) +
@@ -287,28 +293,18 @@ export default class GatchaData {
     return `${pluginRoot}/data/gatcha/${this.uid}/${poolId}.json`
   }
 
-  getItemTotalNum (type = 'characters', rarity) {
+  getItemIds (type = 'characters', rarity) {
     const path = `${pluginRoot}/resources/baseData/${type}.json`
     const data = JSON.parse(fs.readFileSync(path, 'utf-8'))
-    const dataMap = new Map(Object.entries(data))
     // 剔除开拓者（8001-8010 及后续新增形态，统一按 80 前缀剔除）
-    if (type === 'characters') {
-      for (const id of [...dataMap.keys()]) {
-        if (id.startsWith('80')) {
-          dataMap.delete(id)
-        }
-      }
-    }
-    if (rarity) {
-      let total = 0
-      dataMap.forEach((value) => {
-        if (value.rarity == rarity) {
-          total++
-        }
-      })
-      return total
-    }
-    return dataMap.size
+    return Object.keys(data).filter((id) => {
+      if (type === 'characters' && id.startsWith('80')) return false
+      return !rarity || data[id].rarity == rarity
+    })
+  }
+
+  getItemTotalNum (type, rarity) {
+    return this.getItemIds(type, rarity).length
   }
 }
 
@@ -321,19 +317,9 @@ function isDateOnRange (startDate, endDate, date) {
   return curr.diff(moment(startDate)) > 0 && curr.diff(moment(endDate)) < 0
 }
 
-function setNumPlus (obj, key, rank, total) {
-  let index = 0
-  if (rank === 5) {
-    index = 1
-  }
+function setNumPlus (obj, key, rank) {
   if (rank === 4 || rank === 5) {
-    const n = obj[key].num[index]
-    obj[key].num[index] = n + 1
-    if (total) {
-      const _total = _.isNumber(total) ? total : total[index]
-      const r = (n / _total * 100).toFixed(0)
-      obj[key].holdingRate[index] = Number(r)
-    }
+    obj[key].num[rank - 4]++
   }
 }
 
