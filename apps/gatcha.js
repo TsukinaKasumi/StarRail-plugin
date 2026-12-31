@@ -198,7 +198,7 @@ export class Gatcha extends plugin {
     }
     const uid = await redis.get(`STAR_RAILWAY:UID:${user}`) || this.e.user?.getUid('sr')
     try {
-      const typeName = e.msg.replace(/#|\*|＊|星铁|星轨|崩铁|星穹铁道|穹批|跃迁|抽卡|记录|分析/g, '')
+      const typeName = e.msg.replace(new RegExp(`^${rulePrefix}|跃迁|抽卡|记录|分析|统计`, 'g'), '')
       let type = 0
       switch (typeName) {
         case '角色': {
