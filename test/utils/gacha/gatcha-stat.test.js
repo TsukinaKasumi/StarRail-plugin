@@ -340,3 +340,26 @@ test('⑨ 缺失类型的显式查询仍严格报错；总览全空保留引导�
   // 完全无记录的 uid：总览也 reject（渲染层转为"本地暂无抽卡记录"提示）
   await assert.rejects(() => new GatchaData('100000010').stat(0), (err) => err === '抽卡记录不存在')
 })
+
+test('持有率按星级去重，重复抽取只增加总计', async () => {
+  const uid = '100000011'
+  const gd = new GatchaData(uid)
+  writePluginGatcha(sandbox, uid, makeRecordSet([
+    { type: 1, itemId: '1003', name: '姬子', rank: 5 },
+    { type: 11, itemId: '1003', name: '姬子', rank: 5 },
+    { type: 12, itemId: '21000', name: '一场术后对话', rank: 4 },
+    { type: 1, itemId: '21000', name: '一场术后对话', rank: 4 },
+    { type: 1, itemId: '1008', name: '阿兰', rank: 4 },
+    { type: 11, itemId: '1008', name: '阿兰', rank: 4 },
+    { type: 11, itemId: '99999', name: '未收录角色', rank: 4 }
+  ]))
+  const stat = await gd.stat(0)
+  const chars = [4, 5].map(rank => gd.getItemTotalNum('characters', rank))
+  const cones = [4, 5].map(rank => gd.getItemTotalNum('light_cones', rank))
+  assert.deepEqual(stat.holdNum.num, [5, 2])
+  assert.deepEqual(stat.holdNum.holdingRate, [
+    Math.round(200 / (chars[0] + cones[0])), Math.round(100 / (chars[1] + cones[1]))
+  ])
+  assert.deepEqual(stat.characterHoldNum.holdingRate, chars.map(n => Math.round(100 / n)))
+  assert.deepEqual(stat.lightConesHoldNum.holdingRate, [Math.round(100 / cones[0]), 0])
+})
